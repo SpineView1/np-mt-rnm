@@ -56,9 +56,14 @@ rng(1);
 % Three-input exclusive regime definitions
 Hypo_hypo = 0.20; NL_hypo = 0.01; HL_hypo = 0.01;
 Hypo_norm = 0.01; NL_norm = 0.80; HL_norm = 0.01;
-% NOTE: NL_hype is 0.10 in this source file (Methods text states 0.01).
-% Left unchanged to preserve the original simulation configuration.
-Hypo_hype = 0.01; NL_hype = 0.10; HL_hype = 0.80;
+% CORRECTION (applied by the repository maintainers, not by the script author):
+% this file as received set NL_hype = 0.10, which disagreed with the Methods
+% text. Z. G. Workineh confirmed by email on 28 Nov 2026 that 0.10 was an error
+% and that every non-dominant loading input should be 0.01, and reran the
+% analysis with the corrected value. The original line is kept below, commented
+% out, so the file as received can be restored exactly.
+% Hypo_hype = 0.01; NL_hype = 0.10; HL_hype = 0.80;   % <- as received
+Hypo_hype = 0.01; NL_hype = 0.01; HL_hype = 0.80;
 
 YLIM_ACTIVATION = [0 1];
 

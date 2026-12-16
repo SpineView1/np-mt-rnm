@@ -307,7 +307,9 @@ def _grouped_bars(ax, labels, Y, title, letter, lo=None, hi=None):
         xk = x + (k - 1) * w
         ax.bar(xk, Y[:, k], w * 0.92, color=col, edgecolor="none")
         if lo is not None and hi is not None:
-            # Asymmetric 95% percentile-bootstrap CIs of the mean.
+            # Activations are bounded to [0, 1], so a symmetric mean +/- SD
+            # interval may run past an axis limit and is clipped there, as the
+            # manuscript figures show.
             err = np.vstack([np.maximum(0, Y[:, k] - lo[:, k]), np.maximum(0, hi[:, k] - Y[:, k])])
             ax.errorbar(xk, Y[:, k], yerr=err, fmt="none", ecolor=(0.1, 0.1, 0.1),
                         elinewidth=0.75, capsize=2.5)
@@ -339,12 +341,13 @@ def _grouped_bars(ax, labels, Y, title, letter, lo=None, hi=None):
 
 def plot_baseline_panels(means: dict[str, np.ndarray], node_names: Sequence[str],
                          groups: Sequence[str], out_path: Path,
-                         ci_low: dict[str, np.ndarray] | None = None,
-                         ci_high: dict[str, np.ndarray] | None = None) -> None:
+                         err_low: dict[str, np.ndarray] | None = None,
+                         err_high: dict[str, np.ndarray] | None = None) -> None:
     """2×2 grouped Hypo/Normal/Hyper bars; dict keys Hypo/Normal/Hyper.
 
-    With `ci_low`/`ci_high`, each bar carries its 95% bootstrap CI of the mean,
-    as plot_grouped_bars_with_CI in NP_MT_FALSIFY4_1_39.m draws.
+    With `err_low`/`err_high`, each bar carries an error bar between those
+    bounds. The manuscript (captions of Figs. 3-4) plots mean +/- 1 SD across
+    the 100 randomized initial conditions, clipped at the [0, 1] axis limits.
     """
     _style()
     idx = {n: i for i, n in enumerate(node_names)}
@@ -357,9 +360,9 @@ def plot_baseline_panels(means: dict[str, np.ndarray], node_names: Sequence[str]
         rows = [idx[n] for n in nodes]
         Y = np.column_stack([np.asarray(means[r])[rows] for r in regimes])
         lo = hi = None
-        if ci_low is not None and ci_high is not None:
-            lo = np.column_stack([np.asarray(ci_low[r])[rows] for r in regimes])
-            hi = np.column_stack([np.asarray(ci_high[r])[rows] for r in regimes])
+        if err_low is not None and err_high is not None:
+            lo = np.column_stack([np.asarray(err_low[r])[rows] for r in regimes])
+            hi = np.column_stack([np.asarray(err_high[r])[rows] for r in regimes])
         _grouped_bars(ax, nodes, Y, title, letter, lo, hi)
     handles = [Patch(color=c) for c in (COL_HYPO, COL_NORM, COL_HYPER)]
     fig.legend(handles, ["Hypo", "Normal", "Hyper"], loc="upper center", ncol=3,
@@ -488,8 +491,13 @@ def plot_falsification_profiles(nodes: Sequence[str], classes: Sequence[str],
                                 nl_hi: Sequence[float],
                                 mean_hl: Sequence[float], hl_lo: Sequence[float],
                                 hl_hi: Sequence[float], out_path: Path) -> None:
-    """NP_MT_FALS_RECT.png: (A) parallel NL/HL mean activations with 95% CIs;
-    (B) sign grid, upper-left triangle = RNM prediction, lower-right = experiment.
+    """NP_MT_FALS_RECT.png: (A) parallel NL/HL mean activations with +/- 1 SD
+    error bars (`nl_lo`/`nl_hi`, `hl_lo`/`hl_hi`); (B) sign grid, upper-left
+    triangle = RNM prediction, lower-right = experiment.
+
+    Panel A shows the spread of steady states across the 100 randomized initial
+    conditions (SD), as the manuscript caption of Fig. 5A states; `ci_lo`/`ci_hi`
+    are the bootstrap CIs of Δ and are used only to order and classify.
 
     Ports plot_falsification_AB_v12 (Figure_A_NL_HL_Parallel_v12 and
     Figure_B_Vertical_Signs_v12) of NP_MT_FALSIFY4_1_39.m: benchmarks sorted by

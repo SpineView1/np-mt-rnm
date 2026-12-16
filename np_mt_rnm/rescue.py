@@ -36,7 +36,11 @@ N_PERTURBATIONS = N_SINGLES + N_DUALS                                   # 48
 # slightly from the falsification script's display groups: e.g. the metabolic
 # group omits the antioxidant enzymes and the ion-channel group omits AQP1/5).
 # analyze_group_true_rescue resolves them with case-sensitive ismember, so a
-# name that is not a network node (ATF2, NutD) is reported missing and skipped.
+# name that is not a network node is reported missing and skipped. ATF2 and
+# NutD were such names, left over from the earlier 357-edge topology; they were
+# removed from these lists after the authors confirmed they are not part of the
+# curated network (Workineh, 28 Nov 2026). Removing them changes no result,
+# since both were already skipped.
 # Keys are the category ids of np_mt_rnm.categories.
 RESCUE_GROUPS: dict[str, tuple[str, ...]] = {
     "cytokines_chemokines_proteases": (
@@ -47,7 +51,7 @@ RESCUE_GROUPS: dict[str, tuple[str, ...]] = {
         "TGFβ", "VEGF", "IGF1", "BMP2", "CCN2", "GDF5", "FGF2", "FGF18", "Wnt3a", "Wnt5a",
     ),
     "transcription_factor": (
-        "CREB", "HIF-1α", "HIF-2α", "NF-κB", "AP-1", "FOXO", "SOX9", "ATF2", "NFAT", "RUNX2",
+        "CREB", "HIF-1α", "HIF-2α", "NF-κB", "AP-1", "FOXO", "SOX9", "NFAT", "RUNX2",
         "YAP/TAZ", "MRTF-A", "NRF2", "HSF1", "TonEBP", "ELK1", "PPARγ", "CITED2",
     ),
     "ion_channel": (
@@ -61,7 +65,7 @@ RESCUE_GROUPS: dict[str, tuple[str, ...]] = {
     "ecm_matrix": ("COL2A1", "COL1A1", "COL10A1", "ACAN", "TIMP3"),
     "mechanosensor": (
         "Hypo", "NL", "HL", "α5β1-FN", "α5β1-Fs", "αVβ3", "αVβ6", "SDC4-E", "SDC4-M",
-        "TRPV4", "PIEZO1", "NutD", "MitD",
+        "TRPV4", "PIEZO1", "MitD",
     ),
     "cell_fate": ("Bcl2", "BAX", "CASP3", "CASP9", "BNIP3", "GADD45", "DRP1", "MOMP"),
     "oxidative_proteostasis": ("HO-1", "GPX1", "SOD1", "SOD2", "CAT", "HSP70", "HSP27", "ROS"),
