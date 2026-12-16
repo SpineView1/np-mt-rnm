@@ -38,8 +38,12 @@ git history of this directory; the files were renamed to the new script names.
 
 ## Known discrepancy
 
-`NP_MT_FALSIFY4_1_39.m` sets `NL_hype = 0.10` for the Hyper regime, whereas the
-manuscript Methods and `RESCUE_NEW4_1_48_targets_HQ.m` use `NL = 0.01`. The
-script itself flags this and keeps 0.10; the Python port follows the
-manuscript (0.01). With seeded ensembles the falsification outcome (37/39,
-HSF1 and CCN2 contradictory) is the same.
+The archived `NP_MT_FALSIFY4_1_39.m` sets `NL_hype = 0.10` for the Hyper
+regime, whereas the manuscript Methods and `RESCUE_NEW4_1_48_targets_HQ.m` use
+`NL = 0.01`. The script itself flags this and keeps 0.10. The authors have
+since confirmed that 0.10 was an error and that all non-dominant loading inputs
+should be 0.01 (Workineh, 28 Nov 2026); the corrected MATLAB script has not yet
+been deposited here, so this directory still holds the version sent on
+26 Nov 2026. The Python port has always followed the manuscript (0.01), and
+with seeded ensembles the falsification outcome (37/39, HSF1 and CCN2
+contradictory) is the same either way.

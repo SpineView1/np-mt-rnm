@@ -179,8 +179,11 @@ def main() -> None:
         "topology": topology,
         "baseline_figures": baseline_figs,
         "baseline_note": (
-            "Error bars: 95% percentile bootstrap CIs of the mean (10,000 resamples), "
-            "as drawn by NP_MT_FALSIFY4_1_39.m. Per-node SDs are included as well. "
+            "Error bars: ±1 SD across the 100 randomized initial conditions, as the "
+            "manuscript captions of Figs. 3–5A state; activations are bounded to [0, 1], "
+            "so intervals are clipped at the axis limits. The 95% percentile bootstrap CI "
+            "of the mean (10,000 resamples) is in each tooltip and is what the "
+            "falsification forest plot and classification use. "
             "q-values: Kruskal–Wallis and NL–HL Wilcoxon rank-sum, BH-FDR across nodes."
         ),
         "falsification": {
