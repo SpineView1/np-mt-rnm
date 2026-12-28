@@ -38,8 +38,27 @@ git history of this directory; the files were renamed to the new script names.
 
 ## Known discrepancy
 
-`NP_MT_FALSIFY4_1_39.m` sets `NL_hype = 0.10` for the Hyper regime, whereas the
-manuscript Methods and `RESCUE_NEW4_1_48_targets_HQ.m` use `NL = 0.01`. The
-script itself flags this and keeps 0.10; the Python port follows the
-manuscript (0.01). With seeded ensembles the falsification outcome (37/39,
-HSF1 and CCN2 contradictory) is the same.
+The archived `NP_MT_FALSIFY4_1_39.m` sets `NL_hype = 0.10` for the Hyper
+regime, whereas the manuscript Methods and `RESCUE_NEW4_1_48_targets_HQ.m` use
+`NL = 0.01`. The script itself flags this and keeps 0.10. The authors have
+since confirmed that 0.10 was an error and that all non-dominant loading inputs
+should be 0.01 (Workineh, 28 Nov 2026), and have rerun the analysis with the
+corrected value.
+
+`NL_hype` has therefore been set to 0.01 in this copy of the script. That is the
+one place where this directory departs from the files as received on
+26 Nov 2026; the original line is kept beside it, commented out and labelled
+`<- as received`, so the file as received can be restored exactly. The Python
+port has always followed the manuscript (0.01), and with seeded ensembles the
+falsification outcome (37/39, HSF1 and CCN2 contradictory) is the same either
+way.
+
+### Still outstanding
+
+The same email states that the baseline and falsification activation-profile
+figures were changed from bootstrap CIs to +/-1 SD error bars. That change is
+implemented in the Python port and the web application, but the script in this
+directory still computes `CI_LOW_ALL` / `CI_HIGH_ALL` with `bootstrap_mean_CI`
+and plots those. Running it therefore reproduces the manuscript's numbers but
+not the manuscript's error bars. The authors' updated script has not yet been
+deposited here.

@@ -48,25 +48,34 @@ def topology() -> None:
     )
 
 
-def _baseline_ci():
+def _baseline_sd():
+    """Means and mean +/- 1 SD bounds for the activation-profile bar charts.
+
+    The manuscript (captions of Figs. 3-5A) reports activation profiles as
+    mean +/- 1 SD across the 100 randomized initial conditions: the SD
+    describes the spread of steady states, not the uncertainty of the mean.
+    Bootstrap CIs are kept for the falsification forest plot (Fig. 5C) and for
+    the directional classification, where the quantity of interest is the
+    uncertainty of the estimated mean difference.
+    """
     t = pd.read_csv(TABLES / "baseline_means_95ci.csv")
     names = list(t["Node"])
     col = {"Hypo": "Hypo", "Normal": "NL", "Hyper": "HL"}
     means = {r: t[f"{c}_Mean"].values for r, c in col.items()}
-    lo = {r: t[f"{c}_CI_Low"].values for r, c in col.items()}
-    hi = {r: t[f"{c}_CI_High"].values for r, c in col.items()}
+    lo = {r: t[f"{c}_Mean"].values - t[f"{c}_SD"].values for r, c in col.items()}
+    hi = {r: t[f"{c}_Mean"].values + t[f"{c}_SD"].values for r, c in col.items()}
     return names, means, lo, hi
 
 
 def baseline() -> None:
-    names, means, lo, hi = _baseline_ci()
+    names, means, lo, hi = _baseline_sd()
     pf.plot_baseline_panels(means, names, ["ECM", "GF", "TF", "CYT"], OUT / "BSL_ECM_GF.png", lo, hi)
     pf.plot_baseline_panels(means, names, ["MET", "ION", "OXI", "CSF"], OUT / "BSL_MET_OXI.png", lo, hi)
 
 
 def falsification() -> None:
     df = pd.read_csv(TABLES / "falsification_rules.csv")
-    names, means, lo, hi = _baseline_ci()
+    names, means, lo, hi = _baseline_sd()
     idx = [names.index(n) for n in df["node"]]
     pf.plot_falsification_profiles(
         df["node"], df["class"], df["delta"], df["ci_lower"], df["ci_upper"],

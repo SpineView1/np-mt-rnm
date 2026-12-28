@@ -57,9 +57,10 @@ def test_phenotype_panels_are_network_nodes(net):
         assert n in net.node_names
 
 
-def test_rescue_groups_missing_only_non_nodes(net):
+def test_rescue_groups_are_all_network_nodes(net):
+    """ATF2 and NutD, left over from the earlier topology, have been removed."""
     missing = {n for nodes in RESCUE_GROUPS.values() for n in nodes if n not in net.node_names}
-    assert missing == {"ATF2", "NutD"}
+    assert missing == set()
 
 
 def test_run_perturbation_sox9_shifts_acan_upward(net):

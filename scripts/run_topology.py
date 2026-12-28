@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 from np_mt_rnm.network import load_network
-from np_mt_rnm.topology import compute_topology
+from np_mt_rnm.topology import compute_global_topology, compute_topology
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,6 +24,12 @@ def main() -> None:
         for name in metrics.node_names
     ]
     pd.DataFrame(rows).to_csv(ROOT / "results" / "tables" / "topology_metrics.csv", index=False)
+
+    # Whole-network metrics quoted in the Results and the Discussion.
+    glob = compute_global_topology(net)
+    pd.DataFrame([{"metric": k, "value": v} for k, v in vars(glob).items()]).to_csv(
+        ROOT / "results" / "tables" / "topology_global.csv", index=False
+    )
 
 
 if __name__ == "__main__":
