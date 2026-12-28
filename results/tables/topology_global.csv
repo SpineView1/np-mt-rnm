@@ -1,0 +1,10 @@
+metric,value
+n_nodes,146.0
+n_edges,353.0
+density,0.016674539442607463
+avg_neighbours,4.794520547945205
+clustering_coefficient,0.05497007721173891
+characteristic_path_length,4.440210579092504
+diameter,11.0
+heterogeneity,0.9025361092895002
+centralization,0.1552681992337165
